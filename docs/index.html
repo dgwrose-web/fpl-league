@@ -224,6 +224,10 @@
     border:1px solid var(--border); border-radius:10px;
     padding:20px 22px; max-height:560px; overflow:auto;
   }
+  /* The 560px cap suits the Email round-up tab, where the box is a preview of
+     something you copy rather than read. In the Archive it just buries each
+     round-up behind a second scrollbar, so let those run their full height. */
+  #p-archive .emailbox { max-height:none; overflow:visible; }
   .emailbox a { color:#1f6fa8; }
   .emailbox h3 { margin:0 0 4px; font-size:17px; }
   .emailbox h4 { margin:18px 0 6px; font-size:14px; }
@@ -510,7 +514,7 @@ const CHIP = {'3xc':'Triple Captain','bboost':'Bench Boost','freehit':'Free Hit'
               'wildcard':'Wildcard','manager':'Assistant Manager'};
 // Bumped whenever index.html changes. Printed in the footer so a glance at the
 // live site confirms which build is deployed - no view-source needed.
-const SITE_VERSION = '19';
+const SITE_VERSION = '20';
 
 const SERIES = ['--series-1','--series-2','--series-3','--series-4','--series-5'];
 const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
