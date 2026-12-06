@@ -5,10 +5,13 @@
   "_comment_motm": "How Manager of the Month is scored. 'net' subtracts transfer hits (matches how the league table works). 'gross' ignores hits. FPL's own MOTM uses net.",
   "motm_basis": "net",
 
+  "_comment_prizes_extra": "non_paying = how many managers do not pay an entry fee (Dan). sponsorship = cash put in on top of entry fees (Park Place Amazon vouchers for the top three). Both feed the collected total.",
   "_comment_prizes": "Set these once. Leave amounts at 0 until you've agreed the pot - the site shows 'TBC' for anything at 0. currency is a symbol.",
   "prize_pot": {
     "currency": "£",
     "entry_fee": 50,
+    "non_paying": 1,
+    "sponsorship": 300,
     "manager_of_the_month": 25,
     "cup_winner": 125,
     "cup_runner_up": 75,
