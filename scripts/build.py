@@ -820,12 +820,18 @@ def build_prizes(config, months, managers, cup) -> dict:
     n_months = len([m for m in months if m["gws"]])
     committed = motm_val * n_months + sum(season.values()) + \
         p.get("cup_winner", 0) + p.get("cup_runner_up", 0)
-    collected = p.get("entry_fee", 0) * max(len(managers), 1)
+    # Not everyone pays in: Dan runs the league and is exempt, and Park Place
+    # Technologies put sponsorship into the pot on top of the entry fees.
+    paying = max(len(managers) - int(p.get("non_paying", 0)), 0)
+    sponsorship = int(p.get("sponsorship", 0))
+    collected = p.get("entry_fee", 0) * paying + sponsorship
 
     return {
         "currency": cur,
         "entry_fee": p.get("entry_fee", 0),
         "collected": collected,
+        "paying": paying,
+        "sponsorship": sponsorship,
         "committed": committed,
         "unallocated": collected - committed,
         "motm_value": motm_val,
